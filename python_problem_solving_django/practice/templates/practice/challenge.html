@@ -1,0 +1,25 @@
+{% extends "practice/base.html" %}
+{% block title %}{% if challenge %}{{ challenge.title }}{% else %}Not found{% endif %} | Practice Portal{% endblock %}
+{% block content %}
+{% if not_found %}
+  <section class="panel"><h1>Challenge not found</h1><a href="{% url 'practice:home' %}" class="button">Back to challenges</a></section>
+{% else %}
+  <a href="{% url 'practice:home' %}" class="back-link">← All challenges</a>
+  <section class="challenge-layout">
+    <div class="panel challenge-info"><p class="eyebrow">{{ challenge.category }}</p><h1>{{ challenge.title }}</h1><p class="muted">{{ challenge.description }}</p>
+      <div class="example"><strong>Example input</strong><code>{{ challenge.example }}</code></div>
+      <div class="hint"><strong>Learning hint</strong><p>{{ challenge.hint }}</p></div>
+      <div class="tip"><strong>Practice tip</strong><p>Try to understand the logic first. Then run different inputs to test your solution.</p></div>
+    </div>
+    <div class="panel workspace"><div class="workspace-heading"><div><p class="eyebrow">YOUR TURN</p><h2>Run your solution</h2></div><span class="status">Ready</span></div>
+      <form method="post">{% csrf_token %}
+        <div class="field">{{ form.user_input.label_tag }}{{ form.user_input }}
+          {% for error in form.user_input.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+        </div>
+        <button class="button" type="submit">Run challenge <span>→</span></button>
+      </form>
+      {% if result != None %}<div class="result"><div class="result-title"><strong>Output</strong><span>Completed</span></div><pre>{{ result }}</pre></div>{% endif %}
+    </div>
+  </section>
+{% endif %}
+{% endblock %}

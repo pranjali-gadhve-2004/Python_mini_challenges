@@ -1,0 +1,23 @@
+{% extends "practice/base.html" %}
+{% block title %}Python Problem-Solving | Practice Portal{% endblock %}
+{% block content %}
+<section class="hero"><div><p class="eyebrow">LEARN BY SOLVING</p><h1>Build your Python<br><span>problem-solving skills.</span></h1><p class="hero-copy">Practice strings, lists and dictionaries with small challenges. Enter your own input and see the result instantly.</p><a href="#challenges" class="button">Explore challenges ↓</a></div><div class="hero-art"><div class="code-card"><span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span><pre>def solve_problem(data):
+    result = []
+    for item in data:
+        result.append(item)
+    return result</pre><div class="code-caption">Keep practicing. Keep improving.</div></div></div></section>
+<div class="overview"><div><strong>{{ challenge_count }}</strong><span>Practice challenges</span></div><div><strong>3</strong><span>Python topics</span></div><div><strong>100%</strong><span>Beginner friendly</span></div></div>
+<section id="challenges" class="challenge-section"><div class="section-heading"><div><p class="eyebrow">PRACTICE LIBRARY</p><h2>Choose a challenge</h2></div><p class="muted">Select any exercise to start coding.</p></div>
+{% for category, challenges in grouped_challenges.items %}
+  <div class="category-heading"><h3>{{ category }}</h3><span>{{ challenges|length }} exercises</span></div>
+  <div class="challenge-grid">
+    {% for item in challenges %}
+      <a class="challenge-card" href="{% url 'practice:challenge' item.slug %}">
+        <span class="card-number">{{ forloop.counter|stringformat:"02d" }}</span><span class="card-arrow">↗</span>
+        <h4>{{ item.title }}</h4><p>{{ item.description }}</p><span class="start-link">Try challenge →</span>
+      </a>
+    {% endfor %}
+  </div>
+{% endfor %}
+</section>
+{% endblock %}
